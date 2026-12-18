@@ -12,10 +12,10 @@ function ProgressBar({
 
   const colorClass =
     color === 'red'
-      ? 'bg-cyber-red'
+      ? 'bg-gradient-to-r from-cyber-red/80 to-cyber-red'
       : color === 'brown'
-        ? 'bg-cyber-brown'
-        : 'bg-cyber-blue'
+        ? 'bg-gradient-to-r from-cyber-brown/80 to-cyber-brown'
+        : 'bg-gradient-to-r from-cyber-blue-dark via-cyber-blue to-[#5A9CF8]'
 
   const heightClass = size === 'sm' ? 'h-2' : size === 'lg' ? 'h-3.5' : 'h-2.5'
 
@@ -32,7 +32,7 @@ function ProgressBar({
         </div>
       )}
       <div
-        className={`w-full overflow-hidden rounded-full bg-cyber-bg-alt ${heightClass}`}
+        className={`w-full overflow-hidden rounded-full bg-cyber-bg-alt shadow-[inset_0_1px_2px_rgba(59,47,42,0.06)] ${heightClass}`}
         role="progressbar"
         aria-label={label || 'Progress'}
         aria-valuenow={Math.round(value)}
@@ -40,7 +40,7 @@ function ProgressBar({
         aria-valuemax={safeMax}
       >
         <div
-          className={`h-full rounded-full transition-all duration-500 ${colorClass}`}
+          className={`progress-fill h-full rounded-full transition-all duration-700 ease-out ${colorClass}`}
           style={{ width: `${percent}%` }}
         />
       </div>

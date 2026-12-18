@@ -35,6 +35,18 @@
   ::selection {
     background: rgba(46, 123, 246, 0.18);
   }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid rgba(46, 123, 246, 0.55);
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
@@ -445,5 +457,53 @@
 @media (prefers-reduced-motion: reduce) {
   .home-dragon-aura {
     animation: none !important;
+  }
+}
+
+/* Polished route transitions: a short, non-blocking settle between screens. */
+@keyframes cyber-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-transition {
+  animation: cyber-page-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* One-shot companion welcome when a lesson or checkpoint opens. */
+@keyframes cyber-dragon-greet {
+  0% { opacity: 0.55; transform: translateY(4px) scale(0.98); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.dragon-greeting .cyber-dragon-art {
+  animation: cyber-dragon-greet 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft dimensional highlight on existing progress bars. */
+.progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.flow-notice {
+  animation: cyber-feedback-in 0.28s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .dragon-greeting .cyber-dragon-art,
+  .flow-notice {
+    animation: none !important;
+    transition: none !important;
   }
 }

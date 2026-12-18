@@ -31,7 +31,7 @@ function DragonCompanion({
 
   return (
     <div
-      className={`flex min-w-0 max-w-full items-center gap-4 rounded-2xl border border-cyber-border bg-white/85 p-4 shadow-sm ${className}`}
+      className={`flex min-w-0 max-w-full items-center gap-4 rounded-2xl border border-cyber-border bg-gradient-to-b from-white to-white/80 p-4 shadow-card transition-shadow duration-200 ${className}`}
       data-stage={stageName}
       data-mood={moodId}
       aria-label={`${name} ${stageName} dragon companion, ${moodInfo.label.toLowerCase()}`}

@@ -1,0 +1,35 @@
+warning: in the working copy of 'src/components/dragon/DragonCompanion.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/game/LevelCompleteModal.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/layout/AppLayout.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/layout/Header.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/layout/Sidebar.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/Button.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/Card.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/ProgressBar.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/XPDisplay.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/achievements.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/dragonData.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/lessons.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/levels.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/quizData.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/index.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Learn.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/LevelMap.jsx', LF will be replaced by CRLF the next time Git touches it
+ src/components/dragon/DragonCompanion.jsx  |    2 [32m+[m[31m-[m
+ src/components/game/LevelCompleteModal.jsx |    2 [32m+[m[31m-[m
+ src/components/layout/AppLayout.jsx        |   10 [32m+[m[31m-[m
+ src/components/layout/Header.jsx           |   12 [32m+[m[31m-[m
+ src/components/layout/Sidebar.jsx          |    2 [32m+[m[31m-[m
+ src/components/ui/Button.jsx               |    2 [32m+[m[31m-[m
+ src/components/ui/Card.jsx                 |    2 [32m+[m[31m-[m
+ src/components/ui/ProgressBar.jsx          |   10 [32m+[m[31m-[m
+ src/components/ui/XPDisplay.jsx            |    2 [32m+[m[31m-[m
+ src/data/achievements.js                   |    8 [32m+[m[31m-[m
+ src/data/dragonData.js                     |   48 [32m+[m[31m-[m
+ src/data/lessons.js                        | 1047 [32m++++++++++++++++[m[31m------------[m
+ src/data/levels.js                         |  215 [32m+++++[m[31m-[m
+ src/data/quizData.js                       |  325 [32m++++[m[31m-----[m
+ src/index.css                              |   60 [32m++[m
+ src/pages/Learn.jsx                        |  170 [32m++++[m[31m-[m
+ src/pages/LevelMap.jsx                     |  412 [32m++++++[m[31m-----[m
+ 17 files changed, 1505 insertions(+), 824 deletions(-)

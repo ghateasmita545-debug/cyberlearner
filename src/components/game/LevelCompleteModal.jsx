@@ -35,7 +35,7 @@ function LevelCompleteModal({ level, nextLevel, onClose }) {
     { label: 'XP Reward', detail: `+${level.xpReward} XP earned` },
     {
       label: nextLevel ? 'Next Level Unlocked' : 'Journey Complete',
-      detail: nextLevel ? nextLevel.title : 'All four levels complete',
+      detail: nextLevel ? nextLevel.title : 'All 16 levels complete',
     },
     { label: 'Dragon Celebration', detail: `${dragon.name} is celebrating with you` },
   ]

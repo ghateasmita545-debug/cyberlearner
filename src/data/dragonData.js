@@ -27,10 +27,17 @@ export const DRAGON_STAGES = [
     description: 'Still adorable, a little more confident and cyber-aware.',
   },
   {
+    id: 'adult',
+    name: 'Adult',
+    order: 3,
+    requiredXP: 1100,
+    description: 'A focused adult cyber companion with balanced features.',
+  },
+  {
     id: 'guardian',
     name: 'Guardian',
-    order: 3,
-    requiredXP: 450,
+    order: 4,
+    requiredXP: 2200,
     description: 'A mature but still cute cyber guardian with advanced details.',
   },
 ]
@@ -68,6 +75,16 @@ export const DRAGON_STAGE_VISUALS = {
     circuitOpacity: 0.68,
     markingOpacity: 0.72,
     badgeScale: 1,
+    shieldDetail: 'medium',
+  },
+  adult: {
+    bodyScale: 1.06,
+    wingScale: 0.96,
+    headScale: 1,
+    hornScale: 1.08,
+    circuitOpacity: 0.78,
+    markingOpacity: 0.82,
+    badgeScale: 1.05,
     shieldDetail: 'medium',
   },
   guardian: {
@@ -274,14 +291,31 @@ export function getStageForXP(xp) {
 }
 
 /**
- * Gameplay-driven stage mapping.
- * Level 1 start = Egg foundation. Completing levels unlocks the next stage.
+ * Gameplay-driven stage mapping, aligned to the 16-level tier roadmap.
+ *
+ * Egg  = before Level 1 is completed (Tier 1 start)
+ * Baby = Tier 1 progress (Levels 1-4)
+ * Teen = Tier 1 complete, Tier 2 unlocked (Levels 5-8)
+ * Adult = Tier 2 complete, Tier 3 unlocked (Levels 9-12)
+ * Guardian = Tier 3 complete, Tier 4 unlocked (Levels 13-16)
+ *
+ * No Guardian stage is reached at Level 3 or Level 4.
  */
 export function getDragonStageForCompletedLevels(levelsCompleted = 0) {
-  if (levelsCompleted >= 3) return 'guardian'
-  if (levelsCompleted >= 2) return 'teen'
-  if (levelsCompleted >= 1) return 'baby'
+  const completed = Number.isFinite(levelsCompleted) ? Math.max(0, levelsCompleted) : 0
+  if (completed >= 12) return 'guardian'
+  if (completed >= 8) return 'adult'
+  if (completed >= 4) return 'teen'
+  if (completed >= 1) return 'baby'
   return 'egg'
+}
+
+/** Stage associated with a roadmap tier (used by map metadata, not gameplay). */
+export function getDragonStageForTier(tierId) {
+  if (tierId === 'tier-4') return 'guardian'
+  if (tierId === 'tier-3') return 'adult'
+  if (tierId === 'tier-2') return 'teen'
+  return 'baby'
 }
 
 export function getMood(moodId) {

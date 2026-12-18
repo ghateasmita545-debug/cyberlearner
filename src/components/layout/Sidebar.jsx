@@ -93,7 +93,7 @@ function Sidebar({ mobileOpen, onClose }) {
                 end={item.to === '/'}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                  `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue ${
                     isActive
                       ? 'bg-cyber-blue-soft text-cyber-blue-dark ring-1 ring-inset ring-cyber-blue/15'
                       : 'text-cyber-brown-muted hover:bg-white hover:text-cyber-brown'

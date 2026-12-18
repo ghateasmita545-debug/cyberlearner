@@ -29,7 +29,9 @@ const pageMeta = {
 function AppLayout() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const location = useLocation()
-  const meta = pageMeta[location.pathname] || pageMeta['/']
+  const meta = location.pathname.startsWith('/learn')
+    ? pageMeta['/learn']
+    : pageMeta[location.pathname] || pageMeta['/']
 
   return (
     <div className="min-h-screen bg-cyber-bg text-cyber-brown">
@@ -46,9 +48,11 @@ function AppLayout() {
             onMenuClick={() => setMobileNavOpen(true)}
           />
 
-          <main className="flex-1">
+          <main className="min-w-0 flex-1">
             <div className="page-container">
-              <Outlet />
+              <div key={location.pathname} className="page-transition">
+                <Outlet />
+              </div>
             </div>
           </main>
 

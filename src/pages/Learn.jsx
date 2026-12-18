@@ -6,7 +6,7 @@ import ProgressBar from '../components/ui/ProgressBar'
 import FeedbackMessage from '../components/ui/FeedbackMessage'
 import DragonCompanion from '../components/dragon/DragonCompanion'
 import XPFeedback from '../components/game/XPFeedback'
-import { getLevelById, getNextLevel } from '../data/levels'
+import { getLevelById, getNextLevel, getTierForLevel } from '../data/levels'
 import { getLessonsByLevel } from '../data/lessons'
 import { getQuizByLevel } from '../data/quizData'
 import { useProgress } from '../hooks/useProgressCore'
@@ -45,6 +45,7 @@ function Learn({ requestedLevelId = null }) {
   const [selectedOption, setSelectedOption] = useState(null)
   const [feedback, setFeedback] = useState(null)
   const [xpBurst, setXpBurst] = useState(null)
+  const [flowNotice, setFlowNotice] = useState(null)
 
   const activeLesson = levelLessons[lessonIndex] || levelLessons[0]
   const question = questions[questionIndex]
@@ -67,12 +68,28 @@ function Learn({ requestedLevelId = null }) {
   useEffect(() => {
     if (quizComplete || levelComplete) return
     if (phase !== 'lesson') return
+    if (dragon.mood === 'happy' || dragon.mood === 'celebrating' || dragon.mood === 'excited') return
     if (activeLesson?.type === 'activity') {
       setMood('thinking')
       return
     }
     setMood('idle')
-  }, [activeLesson?.id, activeLesson?.type, activeLevel.id, quizComplete, levelComplete, setMood, phase])
+  }, [
+    activeLesson?.id,
+    activeLesson?.type,
+    activeLevel.id,
+    dragon.mood,
+    quizComplete,
+    levelComplete,
+    setMood,
+    phase,
+  ])
+
+  useEffect(() => {
+    if (!flowNotice) return
+    const timer = window.setTimeout(() => setFlowNotice(null), 3600)
+    return () => window.clearTimeout(timer)
+  }, [flowNotice])
 
   useEffect(() => {
     if (!activeQuiz || !allQuestionsAnswered) return
@@ -84,6 +101,41 @@ function Learn({ requestedLevelId = null }) {
   // Locked levels cannot open any lesson content.
   if (!requestedLevel || !levelState?.unlocked) {
     return <Navigate to={`/learn/${currentLevel.id}`} replace />
+  }
+
+  // Unlocked roadmap levels without published content are shown honestly.
+  // They never count as complete, so the following level stays locked.
+  if (levelLessons.length === 0 && !activeQuiz) {
+    const tier = getTierForLevel(activeLevel)
+    return (
+      <div className="space-y-6">
+        <Card>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyber-blue">
+            {tier?.label || 'Upcoming tier'}
+          </p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-cyber-brown">
+            Level {String(activeLevel.order).padStart(2, '0')} · {activeLevel.title}
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-cyber-brown-muted">
+            This level is unlocked, but its lessons are not published yet. Tier 1 is fully playable — later tiers open as their content is added.
+          </p>
+          <p className="mt-2 text-sm text-cyber-brown-muted">{activeLevel.description}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/levels"><Button variant="secondary">View Level Map</Button></Link>
+            <Link to="/"><Button>Back to Dashboard</Button></Link>
+          </div>
+        </Card>
+        <DragonCompanion
+          stage={dragon.stage}
+          mood={dragon.mood}
+          name={dragon.name}
+          color={dragon.color}
+          accessories={dragon.accessories}
+          size="sm"
+          message={`${dragon.name} is getting ready for the ${tier?.name || 'next'} tier.`}
+        />
+      </div>
+    )
   }
 
   const resetQuestionState = () => {
@@ -100,17 +152,27 @@ function Learn({ requestedLevelId = null }) {
 
   const handleContinueLesson = () => {
     if (!activeLesson) return
+    const isLastLesson = lessonIndex >= levelLessons.length - 1
+    const nextLesson = levelLessons[lessonIndex + 1]
+    const firstCompletion = !completedLessonIds.includes(activeLesson.id)
+
     markCurrentLessonComplete()
     setMood('happy')
-    window.setTimeout(() => {
-      setMood('idle')
-    }, 700)
+    window.setTimeout(() => setMood('idle'), 900)
 
-    const isLastLesson = lessonIndex >= levelLessons.length - 1
+    if (firstCompletion) {
+      setFlowNotice({
+        tone: 'success',
+        title: 'Lesson complete',
+        message: isLastLesson
+          ? `All lessons done. ${activeQuiz?.title || 'The checkpoint quiz'} is unlocked.`
+          : `Next: ${nextLesson?.title || 'the checkpoint quiz'}.`,
+      })
+    }
+
     if (isLastLesson) {
       setPhase('quiz')
       resetQuestionState()
-      setMood('idle')
       return
     }
     setLessonIndex((index) => Math.min(index + 1, levelLessons.length - 1))
@@ -120,6 +182,7 @@ function Learn({ requestedLevelId = null }) {
     if (lessonIndex === 0) return
     setPhase('lesson')
     setLessonIndex((index) => Math.max(index - 1, 0))
+    setFlowNotice(null)
     setMood('idle')
   }
 
@@ -135,6 +198,7 @@ function Learn({ requestedLevelId = null }) {
   const handleCheckpointSelect = (lessonId, optionId) => {
     setCheckpointSelections((current) => ({ ...current, [lessonId]: optionId }))
     setCheckpointFeedback((current) => ({ ...current, [lessonId]: null }))
+    setFlowNotice(null)
     setMood('thinking')
   }
 
@@ -157,6 +221,7 @@ function Learn({ requestedLevelId = null }) {
   }
 
   const handleActivitySelect = (lessonId, itemId, optionId, correctOptionId) => {
+    setFlowNotice(null)
     setActivitySelections((current) => ({
       ...current,
       [lessonId]: { ...(current[lessonId] || {}), [itemId]: optionId },
@@ -170,6 +235,7 @@ function Learn({ requestedLevelId = null }) {
   }
 
   const handleSequencePick = (lessonId, activityId, optionId, correctOrder) => {
+    setFlowNotice(null)
     setActivitySelections((current) => {
       const prev = Array.isArray(current[lessonId]?.[activityId]) ? current[lessonId][activityId] : []
       if (prev.includes(optionId)) return current
@@ -191,6 +257,7 @@ function Learn({ requestedLevelId = null }) {
   }
 
   const handleSequenceReset = (lessonId, activityId) => {
+    setFlowNotice(null)
     setActivitySelections((current) => ({
       ...current,
       [lessonId]: { ...(current[lessonId] || {}), [activityId]: [] },
@@ -203,6 +270,7 @@ function Learn({ requestedLevelId = null }) {
   }
 
   const handleMatchingSelect = (lessonId, activityId, pairId, optionId, correctOptionId) => {
+    setFlowNotice(null)
     setActivitySelections((current) => ({
       ...current,
       [lessonId]: { ...(current[lessonId] || {}), [pairId]: optionId },
@@ -218,6 +286,7 @@ function Learn({ requestedLevelId = null }) {
   const handleOptionSelect = (optionId) => {
     if (!quizReady || feedback?.type === 'correct') return
     setSelectedOption(optionId)
+    setFlowNotice(null)
     setMood('thinking')
     if (feedback?.type === 'missing') setFeedback(null)
   }
@@ -248,11 +317,17 @@ function Learn({ requestedLevelId = null }) {
     if (questionIndex < questions.length - 1) {
       setQuestionIndex((index) => index + 1)
       resetQuestionState()
+      setFlowNotice({
+        tone: 'success',
+        title: 'Correct — XP earned',
+        message: `Next: Question ${questionIndex + 2} of ${questions.length}.`,
+      })
       setMood('idle')
       return
     }
     // Last question: mark quiz complete (idempotent). Completion screen also reacts to derived state.
     if (activeQuiz) {
+      setFlowNotice(null)
       completeQuiz(activeQuiz.id)
       setMood('celebrating')
     }
@@ -270,7 +345,9 @@ function Learn({ requestedLevelId = null }) {
               : quizComplete
                 ? levelComplete
                   ? nextLevel
-                    ? `Level complete! ${nextLevel.title} is unlocked.`
+                    ? activeLevel.order === 4
+                      ? `Tier 1 complete! ${nextLevel.title} is unlocked.`
+                      : `Level complete! ${nextLevel.title} is unlocked.`
                     : 'You completed every level. Amazing work!'
                   : 'Checkpoint complete! Finish the lessons to complete this level.'
                 : selectedOption
@@ -317,7 +394,21 @@ function Learn({ requestedLevelId = null }) {
                 </p>
               </div>
               <div className="rounded-xl border border-cyber-border bg-cyber-surface-muted px-3 py-2 text-right">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyber-brown-soft">Progress</p>
+                <div className="flex items-center justify-end gap-2">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      phase === 'quiz'
+                        ? 'bg-cyber-red'
+                        : allLessonsComplete
+                          ? 'bg-[#2F7A4F]'
+                          : 'bg-cyber-blue'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyber-brown-soft">
+                    {phase === 'quiz' ? 'Checkpoint' : allLessonsComplete ? 'Lessons complete' : 'Learning'}
+                  </span>
+                </div>
                 <p className="mt-1 text-sm font-semibold text-cyber-brown">
                   {phase === 'quiz' ? `Quiz · ${completedQuestions.length}/${questions.length}` : `Lesson ${lessonNumber} / ${levelLessons.length}`}
                 </p>
@@ -333,6 +424,30 @@ function Learn({ requestedLevelId = null }) {
               />
             </div>
           </Card>
+
+          {flowNotice && (
+            <div
+              className={`flow-notice flex gap-3 rounded-xl border px-4 py-3 ${
+                flowNotice.tone === 'warning'
+                  ? 'border-cyber-red/20 bg-cyber-red-soft/35'
+                  : 'border-cyber-blue/20 bg-cyber-blue-soft/45'
+              }`}
+              role="status"
+            >
+              <span
+                className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                  flowNotice.tone === 'warning' ? 'bg-cyber-red' : 'bg-cyber-blue'
+                }`}
+                aria-hidden="true"
+              />
+              <div className="min-w-0">
+                <p className={`text-sm font-semibold ${flowNotice.tone === 'warning' ? 'text-cyber-red' : 'text-cyber-blue-dark'}`}>
+                  {flowNotice.title}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-cyber-brown-muted">{flowNotice.message}</p>
+              </div>
+            </div>
+          )}
 
           {phase === 'lesson' && activeLesson && (
             <Card>
@@ -395,7 +510,7 @@ function Learn({ requestedLevelId = null }) {
                           key={option.id}
                           type="button"
                           onClick={() => handleCheckpointSelect(activeLesson.id, option.id)}
-                          className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition-colors ${
+                          className={`flex w-full items-center gap-3 rounded-lg border px-3 py-3 text-left text-sm transition-colors ${
                             selected
                               ? 'border-cyber-blue/25 bg-cyber-blue-soft/40 text-cyber-brown'
                               : 'border-cyber-border bg-white text-cyber-brown-muted hover:bg-cyber-surface-muted'
@@ -502,7 +617,7 @@ function Learn({ requestedLevelId = null }) {
                                     key={option.id}
                                     type="button"
                                     onClick={() => handleActivitySelect(activeLesson.id, scenario.id, option.id, scenario.correctOptionId)}
-                                    className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
+                                    className={`rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors ${
                                       isSelected && result === 'correct'
                                         ? 'border-[#BFE0CA] bg-[#ECF7F0] text-[#2F7A4F]'
                                         : isSelected && result === 'incorrect'
@@ -609,7 +724,7 @@ function Learn({ requestedLevelId = null }) {
                                     key={option.id}
                                     type="button"
                                     onClick={() => handleMatchingSelect(activeLesson.id, currentActivity.id, pair.id, option.id, pair.correctOptionId)}
-                                    className={`rounded-lg border px-3 py-2 text-left text-sm transition-colors ${
+                                    className={`rounded-lg border px-3 py-2.5 text-left text-sm transition-colors ${
                                       isSelected && result === 'correct'
                                         ? 'border-[#BFE0CA] bg-[#ECF7F0] text-[#2F7A4F]'
                                         : isSelected && result === 'incorrect'
@@ -655,7 +770,7 @@ function Learn({ requestedLevelId = null }) {
                     {completedLessonIds.includes(activeLesson.id) ? 'Lesson saved as complete.' : 'Continue to save this lesson.'}
                   </p>
                   <Button onClick={handleContinueLesson}>
-                    {lessonIndex === levelLessons.length - 1 ? 'Continue to Quiz' : 'Continue'}
+                    {lessonIndex === levelLessons.length - 1 ? 'Continue to Quiz →' : 'Next Lesson →'}
                   </Button>
                 </div>
               </div>
@@ -693,11 +808,16 @@ function Learn({ requestedLevelId = null }) {
                     <CheckIcon className="h-6 w-6" />
                   </div>
                   <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyber-blue">
-                    {levelComplete ? 'Level Complete' : 'Checkpoint Complete'}
+                    {levelComplete ? 'Level Complete' : 'Quiz Complete'}
                   </p>
                   <h4 className="mt-2 text-2xl font-semibold text-cyber-brown">
-                    {levelComplete ? `${activeLevel.title} Complete!` : 'Checkpoint Complete!'}
+                    {levelComplete ? `${activeLevel.title} Complete!` : 'Quiz Complete!'}
                   </h4>
+                  {levelComplete && nextLevel && (
+                    <p className="mt-3 inline-flex rounded-full border border-cyber-blue/20 bg-white px-3 py-1 text-[11px] font-semibold text-cyber-blue">
+                      Level {nextLevel.order} unlocked
+                    </p>
+                  )}
                   {quizComplete && (
                     <div className="mx-auto mt-5 max-w-md">
                       <DragonCompanion
@@ -720,7 +840,9 @@ function Learn({ requestedLevelId = null }) {
                   )}
                   <p className="mt-2 text-sm text-cyber-brown-muted">
                     {levelComplete
-                      ? `You completed your ${activeLevel.order === 1 ? 'first ' : ''}cybersecurity journey.`
+                      ? activeLevel.order === 4
+                        ? 'Tier 1 complete. Your Dragon is ready for the next stage.'
+                        : `Level ${activeLevel.order} complete. Keep going!`
                       : 'Finish every lesson to mark this level complete.'}
                   </p>
                   <div className="mx-auto mt-5 grid max-w-md gap-3 sm:grid-cols-3">
@@ -842,8 +964,14 @@ function Learn({ requestedLevelId = null }) {
                   </div>
                 </div>
               ) : (
-                <div className="mt-6 rounded-xl border border-dashed border-cyber-border-dark bg-cyber-surface-muted p-6 text-sm text-cyber-brown-muted">
-                  Quiz content will appear here.
+                <div className="mt-6 rounded-2xl border border-dashed border-cyber-border-dark bg-cyber-surface-muted/60 p-6 text-center">
+                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-cyber-border bg-white text-sm font-semibold text-cyber-blue">
+                    Q
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-cyber-brown">No questions loaded</p>
+                  <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-cyber-brown-muted">
+                    This checkpoint will show questions when they are available. You can return to the level map without losing progress.
+                  </p>
                 </div>
               )}
             </Card>
@@ -853,6 +981,7 @@ function Learn({ requestedLevelId = null }) {
         <div className="space-y-4">
           {!quizComplete && (
             <DragonCompanion
+              key={`${activeLevel.id}-${phase}`}
               stage={dragon.stage}
               mood={dragon.mood}
               name={dragon.name}
@@ -860,7 +989,7 @@ function Learn({ requestedLevelId = null }) {
               accessories={dragon.accessories}
               size="md"
               message={dragonMessage}
-              className="xl:sticky xl:top-24"
+              className="dragon-greeting xl:sticky xl:top-24"
             />
           )}
 
@@ -891,6 +1020,7 @@ function Learn({ requestedLevelId = null }) {
                     onClick={() => {
                       setPhase('lesson')
                       setLessonIndex(index)
+                      setFlowNotice(null)
                       setMood('idle')
                     }}
                     className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${
@@ -906,7 +1036,7 @@ function Learn({ requestedLevelId = null }) {
               })}
               <button
                 type="button"
-                onClick={() => { setPhase('quiz'); setMood('idle') }}
+                onClick={() => { setPhase('quiz'); setFlowNotice(null); setMood('idle') }}
                 className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                   phase === 'quiz' ? 'border-cyber-red/20 bg-cyber-red-soft/20' : 'border-cyber-border bg-white hover:bg-cyber-surface-muted'
                 }`}

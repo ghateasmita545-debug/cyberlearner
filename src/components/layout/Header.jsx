@@ -27,6 +27,16 @@ function Header({ title, subtitle, onMenuClick }) {
           </div>
         </div>
 
+        <div className="flex shrink-0 items-center gap-2 sm:hidden">
+          <div className="flex items-center gap-2 rounded-full border border-cyber-border bg-white px-2.5 py-1.5 shadow-sm">
+            <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-cyber-blue">
+              L{levelNumber}
+            </span>
+            <span className="h-1 w-1 rounded-full bg-cyber-border-dark" aria-hidden="true" />
+            <span className="text-xs font-semibold tabular-nums text-cyber-brown">{xp} XP</span>
+          </div>
+        </div>
+
         <div className="hidden items-center gap-3 sm:flex">
           <div className="rounded-xl border border-cyber-border bg-white px-3 py-2 text-right shadow-sm">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyber-brown-soft">
@@ -34,7 +44,7 @@ function Header({ title, subtitle, onMenuClick }) {
             </p>
             <p className="mt-0.5 text-sm font-semibold text-cyber-brown">
               Level {String(levelNumber).padStart(2, '0')} <span className="text-cyber-brown-soft">·</span>{' '}
-              <span className="text-cyber-blue">{currentLevel?.title || 'Cyber Explorer'}</span>
+              <span className="text-cyber-blue">{currentLevel?.title || 'Computer & Internet'}</span>
               <span className="ml-2 text-xs font-medium text-cyber-brown-muted">{xp} XP</span>
             </p>
           </div>

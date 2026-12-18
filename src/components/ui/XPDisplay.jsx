@@ -4,7 +4,7 @@ import LevelBadge from './LevelBadge'
 
 function XPDisplay({
   level = 1,
-  title = 'Cyber Explorer',
+  title = 'Computer & Internet',
   xp = 0,
   xpToNext = 100,
   xpRemaining,
