@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" fill="none">
+  <defs>
+    <radialGradient id="body" cx="0" cy="0" r="1" gradientTransform="translate(390 170) rotate(72) scale(430 380)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#355C8C"/>
+      <stop offset="0.55" stop-color="#1B3458"/>
+      <stop offset="1" stop-color="#0C1B32"/>
+    </radialGradient>
+    <radialGradient id="belly" cx="0" cy="0" r="1" gradientTransform="translate(430 420) rotate(90) scale(130 105)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.65" stop-color="#DCEBFF"/>
+      <stop offset="1" stop-color="#A9C8EC"/>
+    </radialGradient>
+    <radialGradient id="wing" cx="0" cy="0" r="1" gradientTransform="translate(310 230) rotate(65) scale(190 170)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3C679B"/>
+      <stop offset="1" stop-color="#152B49"/>
+    </radialGradient>
+    <radialGradient id="eye" cx="0" cy="0" r="1" gradientTransform="translate(438 244) rotate(90) scale(38 30)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BFDBFE"/>
+      <stop offset="0.45" stop-color="#5AB0FF"/>
+      <stop offset="1" stop-color="#1B3458"/>
+    </radialGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="450" cy="630" rx="205" ry="26" fill="#5AB0FF" opacity="0.12"/>
+  <ellipse cx="450" cy="616" rx="205" ry="26" fill="#FFFFFF" opacity="0.2" stroke="#5AB0FF" stroke-opacity="0.25" stroke-width="2"/>
+  <ellipse cx="450" cy="616" rx="150" ry="14" fill="none" stroke="#5AB0FF" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="9 12"/>
+
+  <g filter="url(#shadow)">
+    <path d="M548 520c58 4 102-22 104-66 2-34-30-54-56-38-18 11-14 37 4 42" stroke="#1B3458" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="612" cy="458" r="9" fill="#E05A47"/>
+
+    <g transform="translate(450 330) scale(.78) translate(-450 -330)">
+      <path d="M365 350c-52-36-98-83-126-136-10-19 5-35 23-25 42 24 76 58 102 100-8-45-2-77 15-88 16-10 30 8 25 36-6 38 6 72 28 104l-67 9Z" fill="url(#wing)" stroke="#5AB0FF" stroke-opacity="0.28" stroke-width="3"/>
+      <path d="M350 320c-36-30-66-64-84-100 28 18 52 42 72 70-4-30 0-50 10-58 8 30 18 58 34 82l-32 6Z" fill="#5AB0FF" opacity="0.16"/>
+      <path d="M370 330 270 225m100 105-42-84m42 84 18-72" stroke="#5AB0FF" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g transform="translate(900 0) scale(-1 1)">
+        <path d="M365 350c-52-36-98-83-126-136-10-19 5-35 23-25 42 24 76 58 102 100-8-45-2-77 15-88 16-10 30 8 25 36-6 38 6 72 28 104l-67 9Z" fill="url(#wing)" stroke="#5AB0FF" stroke-opacity="0.28" stroke-width="3"/>
+        <path d="M350 320c-36-30-66-64-84-100 28 18 52 42 72 70-4-30 0-50 10-58 8 30 18 58 34 82l-32 6Z" fill="#5AB0FF" opacity="0.16"/>
+      </g>
+    </g>
+
+    <ellipse cx="386" cy="562" rx="45" ry="23" fill="#0C1B32"/>
+    <ellipse cx="514" cy="562" rx="45" ry="23" fill="#0C1B32"/>
+    <ellipse cx="450" cy="452" rx="130" ry="132" fill="url(#body)" stroke="#5AB0FF" stroke-opacity="0.3" stroke-width="3"/>
+    <ellipse cx="450" cy="470" rx="84" ry="92" fill="url(#belly)"/>
+
+    <path d="M450 430l34 12v24c0 22-14 36-34 43-20-7-34-21-34-43v-24l34-12Z" fill="#0C1B32" stroke="#5AB0FF" stroke-opacity="0.75" stroke-width="3"/>
+    <path d="M440 462l7 7 14-16" stroke="#5AB0FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow)"/>
+
+    <path d="M372 166c-20-34-12-64 12-78 16 22 22 52 16 78Z" fill="url(#body)" stroke="#5AB0FF" stroke-opacity="0.35" stroke-width="2.5"/>
+    <path d="M528 166c20-34 12-64-12-78-16 22-22 52-16 78Z" fill="url(#body)" stroke="#5AB0FF" stroke-opacity="0.35" stroke-width="2.5"/>
+    <circle cx="384" cy="92" r="6" fill="#E05A47"/>
+    <circle cx="516" cy="92" r="6" fill="#E05A47"/>
+
+    <path d="M300 258c0-82 64-138 150-138s150 56 150 138c0 74-61 126-150 126s-150-52-150-126Z" fill="url(#body)" stroke="#5AB0FF" stroke-opacity="0.3" stroke-width="3"/>
+    <path d="M450 178v28m-20-12 20 12 20-12" stroke="#5AB0FF" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" fill="none"/>
+
+    <ellipse cx="450" cy="312" rx="78" ry="52" fill="url(#belly)"/>
+    <ellipse cx="450" cy="296" rx="11" ry="7" fill="#0C1B32"/>
+    <path d="M425 324q25 22 50 0" stroke="#0C1B32" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+    <ellipse cx="388" cy="246" rx="37" ry="42" fill="#F8FBFF"/>
+    <ellipse cx="512" cy="246" rx="37" ry="42" fill="#F8FBFF"/>
+    <ellipse cx="393" cy="252" rx="23" ry="29" fill="url(#eye)"/>
+    <ellipse cx="507" cy="252" rx="23" ry="29" fill="url(#eye)"/>
+    <circle cx="378" cy="232" r="7" fill="#FFFFFF"/>
+    <circle cx="502" cy="232" r="7" fill="#FFFFFF"/>
+
+    <ellipse cx="352" cy="304" rx="34" ry="22" fill="#E05A47" opacity="0.25"/>
+    <ellipse cx="548" cy="304" rx="34" ry="22" fill="#E05A47" opacity="0.25"/>
+  </g>
+</svg>

@@ -2,68 +2,101 @@ import { Link } from 'react-router-dom'
 import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import ProgressBar from '../components/ui/ProgressBar'
+import LevelBadge from '../components/ui/LevelBadge'
 import XPDisplay from '../components/ui/XPDisplay'
 import DragonDisplay from '../components/dragon/DragonDisplay'
 import { levels } from '../data/levels'
-import { lessons } from '../data/lessons'
-
-const stats = [
-  { label: 'Lessons completed', value: '0', note: 'Start your first lesson' },
-  { label: 'Current streak', value: '1 day', note: 'Keep learning consistently' },
-  { label: 'Badges earned', value: '0', note: 'Unlock badges as you progress' },
-]
+import { getLessonsByLevel } from '../data/lessons'
+import { getAccessoryById, getDragonColor, getMood, getStageName } from '../data/dragonData'
+import { useProgress } from '../hooks/useProgressCore'
+import { useDragon } from '../hooks/useDragon'
 
 function Home() {
-  const currentLevel = levels.find((level) => level.status === 'current') || levels[0]
-  const nextLesson = lessons.find((lesson) => lesson.levelId === currentLevel.id) || lessons[0]
-  const totalLessons = lessons.length
-  const completedLessons = 0
+  const {
+    xp,
+    completedLessonIds,
+    completedLevels,
+    currentLevel,
+    levelStates,
+    milestoneXP,
+    xpRemaining,
+    rewardXP,
+    allLevelsComplete,
+  } = useProgress()
+  const { dragon } = useDragon()
+
+  const nextLevel = levels.find((level) => level.order === currentLevel.order + 1) || null
+  const currentLevelState = levelStates.find((state) => state.id === currentLevel.id)
+  const levelLessons = getLessonsByLevel(currentLevel.id)
+  const completedLessons = levelLessons.filter((lesson) => completedLessonIds.includes(lesson.id)).length
+  const evolutionStage = dragon.stage
+  const stageName = getStageName(evolutionStage)
+  const moodInfo = getMood(dragon.mood)
+  const colorInfo = getDragonColor(dragon.color)
+  const activeAccessoryId = (dragon.accessories || []).find((id) => id !== 'none') || 'none'
+  const accessoryInfo = getAccessoryById(activeAccessoryId)
+  const companionLevels = dragon.progression?.levelsCompleted ?? completedLevels.length
 
   return (
-    <div className="space-y-6">
-      {/* Top hero row */}
-      <section className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-        <Card className="overflow-hidden" padding="p-5 sm:p-6">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyber-blue">
-                Your cyber companion
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-cyber-brown sm:text-3xl">
-                Learn cybersecurity. Grow your dragon.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-cyber-brown-muted sm:text-base">
-                CyberTech turns cybersecurity learning into an adventure. Complete lessons, earn XP,
-                and evolve your cyber dragon as you progress.
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Link to="/learn">
-                  <Button>
-                    Continue Journey
-                    <ArrowIcon className="h-4 w-4" />
-                  </Button>
-                </Link>
-                <Link to="/levels">
-                  <Button variant="secondary">View Level Map</Button>
-                </Link>
-              </div>
-            </div>
-            <div className="hidden shrink-0 rounded-2xl border border-cyber-border bg-cyber-surface-muted px-4 py-3 lg:block">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyber-brown-soft">
-                Current journey
-              </p>
-              <p className="mt-1 text-sm font-semibold text-cyber-brown">{currentLevel.title}</p>
-              <p className="mt-1 text-xs text-cyber-brown-muted">Level {currentLevel.order}</p>
-            </div>
+    <div className="space-y-6 sm:space-y-8">
+      {/* Welcome area */}
+      <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-sm font-medium text-cyber-blue">Welcome back, Cyber Guardian</p>
+          <h2 className="mt-1 text-xl font-semibold tracking-tight text-cyber-brown sm:text-2xl">
+            Continue your cybersecurity journey.
+          </h2>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <LevelBadge level={currentLevel.order} />
+          <div className="rounded-xl border border-cyber-border bg-white px-4 py-2 shadow-sm">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyber-brown-soft">
+              {allLevelsComplete ? 'Journey' : 'Current level'}
+            </p>
+            <p className="mt-1 text-sm font-semibold text-cyber-brown">
+              {allLevelsComplete
+                ? 'ALL LEVELS COMPLETE'
+                : `LEVEL ${String(currentLevel.order).padStart(2, '0')} · ${currentLevel.title}`}
+            </p>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-6">
-            <DragonDisplay name="Nova" stage="Egg" mood="Ready for your first lesson" />
-          </div>
-        </Card>
+      {/* Main game dashboard */}
+      <section className="grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(300px,0.85fr)]">
+        {/* Dragon hero */}
+        <div className="min-w-0">
+          <DragonDisplay
+            evolutionStage={evolutionStage}
+            dragonName={dragon.name}
+            color={dragon.color}
+            accessories={dragon.accessories}
+            mood={dragon.mood}
+            description={`${companionLevels}/${levels.length} levels completed together`}
+            size="hero"
+            className="h-full"
+          />
+        </div>
 
-        <div className="space-y-6">
-          <XPDisplay level={1} title={currentLevel.title} xp={0} xpToNext={100} />
+        {/* Progress and journey */}
+        <aside className="flex min-w-0 flex-col gap-5">
+          <XPDisplay
+            level={currentLevel.order}
+            title={currentLevel.title}
+            xp={xp}
+            xpToNext={milestoneXP}
+            xpRemaining={xpRemaining}
+            rewardXP={rewardXP}
+            nextLabel={
+              currentLevelState?.complete
+                ? nextLevel
+                  ? `Level ${nextLevel.order} unlocked`
+                  : 'Journey complete'
+                : nextLevel
+                  ? `Complete lessons + quiz to unlock Level ${nextLevel.order}`
+                  : 'Complete lessons + quiz'
+            }
+          />
 
           <Card>
             <div className="flex items-start justify-between gap-4">
@@ -74,113 +107,95 @@ function Home() {
                 <h3 className="mt-2 text-lg font-semibold text-cyber-brown">Journey overview</h3>
               </div>
               <span className="rounded-full border border-cyber-border bg-cyber-surface-muted px-2.5 py-1 text-xs font-medium text-cyber-brown-muted">
-                {completedLessons}/{totalLessons} lessons
+                {completedLessons}/{levelLessons.length} lessons
               </span>
             </div>
 
-            <div className="mt-5 space-y-4">
+            <div className="mt-5">
               <ProgressBar
-                label="Overall lesson progress"
+                label="Completed lessons"
                 value={completedLessons}
-                max={totalLessons}
+                max={levelLessons.length || 1}
                 color="blue"
               />
-              <ProgressBar label="Level 1 progress" value={0} max={100} color="red" />
             </div>
 
-            <div className="mt-5 rounded-xl border border-cyber-border bg-cyber-surface-muted p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyber-brown-soft">
-                Next up
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-cyber-brown-muted">
+              <span>
+                Checkpoint:{' '}
+                <span className={`font-semibold ${currentLevelState?.quizComplete ? 'text-[#2F7A4F]' : 'text-cyber-brown'}`}>
+                  {currentLevelState?.quizComplete ? 'Complete' : 'Not complete'}
+                </span>
+              </span>
+              <span>
+                Level:{' '}
+                <span className={`font-semibold ${currentLevelState?.complete ? 'text-[#2F7A4F]' : 'text-cyber-blue'}`}>
+                  {currentLevelState?.complete ? 'Completed' : 'In progress'}
+                </span>
+              </span>
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <MiniStat label="Current streak" value="0" note="Not tracked yet" />
+              <MiniStat
+                label="Evolution"
+                value={stageName}
+                note={`${companionLevels} levels cleared`}
+              />
+            </div>
+
+            <div className="mt-6">
+              <Link to={`/learn/${currentLevel.id}`} className="block">
+                <Button className="w-full py-3.5 text-base">
+                  {allLevelsComplete ? 'Review Journey' : 'Continue Journey'}
+                  <ArrowIcon className="h-4 w-4" />
+                </Button>
+              </Link>
+              <p className="mt-2 text-center text-xs text-cyber-brown-soft">
+                Lessons, quests, and dragon growth move together.
               </p>
-              <p className="mt-2 text-sm font-semibold text-cyber-brown">{nextLesson.title}</p>
-              <p className="mt-1 text-sm text-cyber-brown-muted">
-                {nextLesson.objective}
-              </p>
-              <div className="mt-4">
-                <Link to="/learn">
-                  <Button variant="secondary" size="sm">
-                    Open lesson
-                  </Button>
-                </Link>
-              </div>
             </div>
           </Card>
-        </div>
-      </section>
 
-      {/* Stats */}
-      <section className="grid gap-4 md:grid-cols-3">
-        {stats.map((stat) => (
-          <Card key={stat.label} padding="p-5">
-            <p className="text-sm font-medium text-cyber-brown-muted">{stat.label}</p>
-            <p className="mt-2 text-2xl font-semibold tracking-tight text-cyber-brown">
-              {stat.value}
-            </p>
-            <p className="mt-2 text-xs text-cyber-brown-soft">{stat.note}</p>
-          </Card>
-        ))}
-      </section>
-
-      {/* Current journey / levels preview */}
-      <section>
-        <div className="flex items-end justify-between gap-4">
-          <div>
+          <Card className="border-cyber-blue/10">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyber-brown-soft">
-              Current journey
+              Dragon status
             </p>
-            <h2 className="mt-2 text-xl font-semibold text-cyber-brown">Your learning path</h2>
-            <p className="mt-1 text-sm text-cyber-brown-muted">
-              Progress through levels to unlock new cybersecurity knowledge and dragon evolutions.
-            </p>
-          </div>
-          <Link to="/levels" className="hidden sm:block">
-            <Button variant="ghost" size="sm">
-              See all levels
-            </Button>
-          </Link>
-        </div>
-
-        <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {levels.map((level) => (
-            <Card
-              key={level.id}
-              padding="p-4"
-              className={level.status === 'locked' ? 'opacity-75' : ''}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyber-brown-soft">
-                    Level {String(level.order).padStart(2, '0')}
-                  </p>
-                  <h3 className="mt-2 text-base font-semibold text-cyber-brown">{level.title}</h3>
-                </div>
-                <StatusPill status={level.status} />
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-cyber-brown-muted">
-                {level.description}
-              </p>
-            </Card>
-          ))}
-        </div>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <StatusRow label="Dragon name" value={dragon.name} />
+              <StatusRow label="Current stage" value={stageName} />
+              <StatusRow label="Current mood" value={moodInfo.label} />
+              <StatusRow label="Current level" value={`Level ${currentLevel.order}`} />
+              <StatusRow label="Color" value={colorInfo.name} />
+              <StatusRow label="Accessory" value={accessoryInfo.name} />
+              <StatusRow label="XP" value={`${xp} XP`} />
+              <StatusRow label="Companion" value={`${companionLevels}/${levels.length} levels`} />
+            </div>
+          </Card>
+        </aside>
       </section>
     </div>
   )
 }
 
-function StatusPill({ status }) {
-  const styles = {
-    current: 'bg-cyber-blue-soft text-cyber-blue-dark border-cyber-blue/15',
-    completed: 'bg-[#ECF7F0] text-[#2F7A4F] border-[#CFE7D7]',
-    locked: 'bg-cyber-bg-alt text-cyber-brown-muted border-cyber-border',
-  }
-  const labels = { current: 'Current', completed: 'Completed', locked: 'Locked' }
-
+function MiniStat({ label, value, note }) {
   return (
-    <span
-      className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-semibold ${styles[status] || styles.locked}`}
-    >
-      {labels[status] || 'Locked'}
-    </span>
+    <div className="rounded-xl border border-cyber-border bg-cyber-surface-muted/60 px-4 py-3">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyber-brown-soft">
+        {label}
+      </p>
+      <p className="mt-1 text-xl font-semibold text-cyber-brown">{value}</p>
+      <p className="mt-1 text-xs text-cyber-brown-soft">{note}</p>
+    </div>
+  )
+}
+
+function StatusRow({ label, value }) {
+  return (
+    <div className="rounded-xl border border-cyber-border bg-cyber-surface-muted/50 px-3 py-2">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-cyber-brown-soft">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-cyber-brown">{value}</p>
+    </div>
   )
 }
 

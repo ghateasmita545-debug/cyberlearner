@@ -1,4 +1,8 @@
+import { useProgress } from '../../hooks/useProgressCore'
+
 function Header({ title, subtitle, onMenuClick }) {
+  const { xp, levelNumber, currentLevel } = useProgress()
+
   return (
     <header className="sticky top-0 z-30 border-b border-cyber-border/80 bg-cyber-bg/90 backdrop-blur">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
@@ -29,8 +33,9 @@ function Header({ title, subtitle, onMenuClick }) {
               Current rank
             </p>
             <p className="mt-0.5 text-sm font-semibold text-cyber-brown">
-              Level 1 <span className="text-cyber-brown-soft">·</span>{' '}
-              <span className="text-cyber-blue">Cyber Explorer</span>
+              Level {String(levelNumber).padStart(2, '0')} <span className="text-cyber-brown-soft">·</span>{' '}
+              <span className="text-cyber-blue">{currentLevel?.title || 'Cyber Explorer'}</span>
+              <span className="ml-2 text-xs font-medium text-cyber-brown-muted">{xp} XP</span>
             </p>
           </div>
         </div>

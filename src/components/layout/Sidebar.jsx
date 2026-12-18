@@ -1,4 +1,7 @@
 import { NavLink } from 'react-router-dom'
+import { getStageName } from '../../data/dragonData'
+import { useProgress } from '../../hooks/useProgressCore'
+import { useDragon } from '../../hooks/useDragon'
 
 const navItems = [
   {
@@ -24,6 +27,11 @@ const navItems = [
 ]
 
 function Sidebar({ mobileOpen, onClose }) {
+  const { xp, currentLevel } = useProgress()
+  const { dragon } = useDragon()
+  const stage = getStageName(dragon.stage)
+  const levelsCompleted = dragon.progression?.levelsCompleted ?? 0
+
   return (
     <>
       {/* Mobile overlay */}
@@ -116,9 +124,14 @@ function Sidebar({ mobileOpen, onClose }) {
               Companion status
             </p>
           </div>
-          <p className="mt-3 text-sm font-medium text-cyber-brown">Your dragon is ready.</p>
+          <p className="mt-3 text-sm font-medium text-cyber-brown">
+            {dragon.name} · {stage}
+          </p>
           <p className="mt-1 text-xs leading-relaxed text-cyber-brown-muted">
-            Learn, earn XP, and grow together on your cybersecurity journey.
+            Level {currentLevel.order} in progress · {levelsCompleted} level{levelsCompleted === 1 ? '' : 's'} cleared together.
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-cyber-brown-muted">
+            {xp} XP earned. Learn, earn XP, and grow together on your journey.
           </p>
         </div>
       </aside>

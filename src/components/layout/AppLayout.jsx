@@ -38,7 +38,7 @@ function AppLayout() {
         <div className="flex min-w-0 flex-1 flex-col">
           <Header
             title={meta.title}
-            subtitle={meta.subtitle}
+            subtitle={location.pathname === '/' ? '' : meta.subtitle}
             onMenuClick={() => setMobileNavOpen(true)}
           />
 
