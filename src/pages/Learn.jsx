@@ -5,6 +5,7 @@ import Button from '../components/ui/Button'
 import ProgressBar from '../components/ui/ProgressBar'
 import FeedbackMessage from '../components/ui/FeedbackMessage'
 import DragonCompanion from '../components/dragon/DragonCompanion'
+import XPFeedback from '../components/game/XPFeedback'
 import { getLevelById, getNextLevel } from '../data/levels'
 import { getLessonsByLevel } from '../data/lessons'
 import { getQuizByLevel } from '../data/quizData'
@@ -80,12 +81,6 @@ function Learn({ requestedLevelId = null }) {
     setMood('celebrating')
   }, [activeQuiz, allQuestionsAnswered, quizComplete, completeQuiz, setMood])
 
-  useEffect(() => {
-    if (!xpBurst) return undefined
-    const timer = window.setTimeout(() => setXpBurst(null), 1400)
-    return () => window.clearTimeout(timer)
-  }, [xpBurst])
-
   // Locked levels cannot open any lesson content.
   if (!requestedLevel || !levelState?.unlocked) {
     return <Navigate to={`/learn/${currentLevel.id}`} replace />
@@ -140,6 +135,7 @@ function Learn({ requestedLevelId = null }) {
   const handleCheckpointSelect = (lessonId, optionId) => {
     setCheckpointSelections((current) => ({ ...current, [lessonId]: optionId }))
     setCheckpointFeedback((current) => ({ ...current, [lessonId]: null }))
+    setMood('thinking')
   }
 
   const handleCheckpointCheck = (lesson) => {
@@ -677,11 +673,6 @@ function Learn({ requestedLevelId = null }) {
                 <div className="relative rounded-xl border border-cyber-border bg-cyber-surface-muted px-3 py-2 text-right">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyber-brown-soft">Per correct answer</p>
                   <p className="mt-0.5 text-sm font-semibold text-cyber-blue">+{activeQuiz?.xpPerCorrect || 0} XP</p>
-                  {xpBurst && (
-                    <span className="pointer-events-none absolute -top-3 right-2 rounded-full bg-cyber-blue-soft px-2 py-1 text-xs font-semibold text-cyber-blue shadow-sm animate-pulse">
-                      +{xpBurst} XP
-                    </span>
-                  )}
                 </div>
               </div>
 
@@ -836,13 +827,18 @@ function Learn({ requestedLevelId = null }) {
                     <p className="text-xs text-cyber-brown-soft">
                       {feedback?.type === 'correct' ? 'XP earned. Keep going.' : 'Wrong answers are learning opportunities. No XP is lost.'}
                     </p>
-                    {feedback?.type === 'correct' ? (
-                      <Button onClick={handleNextQuestion}>
-                        {questionIndex === questions.length - 1 ? 'Finish Quiz' : 'Next Question'}
-                      </Button>
-                    ) : (
-                      <Button onClick={handleCheckAnswer}>Check Answer</Button>
-                    )}
+                    <div className="relative">
+                      {xpBurst && (
+                        <XPFeedback amount={xpBurst} onDone={() => setXpBurst(null)} />
+                      )}
+                      {feedback?.type === 'correct' ? (
+                        <Button onClick={handleNextQuestion}>
+                          {questionIndex === questions.length - 1 ? 'Finish Quiz' : 'Next Question'}
+                        </Button>
+                      ) : (
+                        <Button onClick={handleCheckAnswer}>Check Answer</Button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ) : (

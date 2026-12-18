@@ -158,6 +158,15 @@ export function deriveProgressState(progress) {
   }
 }
 
+export function awardCorrectAnswerToProgress(progress, questionId, xpReward) {
+  if (progress.completedQuestionIds.includes(questionId)) return progress
+  return {
+    ...progress,
+    xp: progress.xp + xpReward,
+    completedQuestionIds: [...progress.completedQuestionIds, questionId],
+  }
+}
+
 export function useProgressState() {
   const [progress, setProgress] = useState(readStoredProgress)
 
@@ -170,14 +179,7 @@ export function useProgressState() {
   }, [progress])
 
   const awardCorrectAnswer = useCallback((questionId, xpReward) => {
-    setProgress((current) => {
-      if (current.completedQuestionIds.includes(questionId)) return current
-      return {
-        ...current,
-        xp: current.xp + xpReward,
-        completedQuestionIds: [...current.completedQuestionIds, questionId],
-      }
-    })
+    setProgress((current) => awardCorrectAnswerToProgress(current, questionId, xpReward))
   }, [])
 
   const completeLesson = useCallback((lessonId) => {

@@ -24,6 +24,11 @@ const navItems = [
     label: 'Customize',
     icon: CustomizeIcon,
   },
+  {
+    to: '/achievements',
+    label: 'Achievements',
+    icon: TrophyIcon,
+  },
 ]
 
 function Sidebar({ mobileOpen, onClose }) {
@@ -215,6 +220,21 @@ function CustomizeIcon({ className }) {
         strokeLinecap="round"
       />
       <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  )
+}
+
+function TrophyIcon({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M8 4h8v4.5a4 4 0 0 1-8 0V4Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M8 5.5H5.5v1.8A3.2 3.2 0 0 0 8.7 10.5M16 5.5h2.5v1.8a3.2 3.2 0 0 1-3.2 3.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M12 12.5V16m-3 3.5h6m-5-3.5h4v3.5h-4V16Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

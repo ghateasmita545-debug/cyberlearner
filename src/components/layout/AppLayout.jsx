@@ -20,6 +20,10 @@ const pageMeta = {
     title: 'Customize Dragon',
     subtitle: 'Personalize your cyber companion.',
   },
+  '/achievements': {
+    title: 'Achievements',
+    subtitle: 'Celebrate the milestones you have earned.',
+  },
 }
 
 function AppLayout() {

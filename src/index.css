@@ -410,3 +410,40 @@
     transition: none !important;
   }
 }
+
+/* Home Dashboard 2.0: a soft character aura, not a distracting effect. */
+@keyframes cyber-home-aura {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.home-dragon-aura {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 18rem;
+  height: 18rem;
+  max-width: 90%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.16) 0%,
+    rgba(224, 90, 71, 0.06) 46%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  pointer-events: none;
+  animation: cyber-home-aura 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-dragon-aura {
+    animation: none !important;
+  }
+}

@@ -77,10 +77,14 @@ export function useAchievementState() {
 
   const achievements = useMemo(
     () =>
-      ACHIEVEMENTS.map((achievement) => ({
-        ...achievement,
-        unlocked: Boolean(state.unlocked[achievement.id]?.unlocked),
-      })),
+      ACHIEVEMENTS.map((achievement) => {
+        const saved = state.unlocked[achievement.id]
+        return {
+          ...achievement,
+          unlocked: Boolean(saved?.unlocked),
+          unlockedAt: typeof saved?.unlockedAt === 'number' ? saved.unlockedAt : null,
+        }
+      }),
     [state],
   )
 

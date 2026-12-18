@@ -214,7 +214,7 @@ function LevelMap() {
                       type="button"
                       aria-disabled={!unlocked}
                       onClick={() => handleOpenLevel(levelState)}
-                      className={`w-full rounded-2xl border p-4 text-left transition-all sm:p-5 ${
+                      className={`w-full rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 active:scale-[0.99] sm:p-5 ${
                         isCurrent
                           ? 'border-cyber-blue/25 bg-gradient-to-br from-cyber-blue-soft/40 to-white shadow-card'
                           : status === 'completed'

@@ -2,6 +2,10 @@
  * Lesson content for CyberTech.
  * Keep lesson content separate from UI components.
  * Each level has its own lessons so the Learn page can follow the current level.
+ *
+ * Content is written for beginners: short sections, real-world examples, and
+ * a quick takeaway. Lesson IDs and order are part of the progression system,
+ * so they must stay stable.
  */
 export const lessons = [
   {
@@ -12,21 +16,22 @@ export const lessons = [
     objective: 'Understand what cybersecurity means and why it matters in everyday life.',
     estimatedMinutes: 4,
     content: [
-      'Cybersecurity means protecting digital things like your phone, accounts, photos, and files from people who should not access them.',
-      'It matters because we use technology every day for school, messages, games, and family. When our digital things are not protected, someone could steal information or cause problems.',
-      'Cybersecurity helps keep your information private, your accounts safe, and your devices working the way they should.',
+      'Cybersecurity means protecting your digital things: your accounts, messages, photos, files, and devices.',
+      'Real-world example: When you use a strong password and do not share it, you help keep your account safe.',
+      'Why it matters: We use technology for school, messages, games, and family. If information is not protected, someone could use it in the wrong way.',
+      'Quick tip: If something online feels strange, pause before you click or share.',
     ],
     cardsTitle: 'What should you protect?',
     cards: [
-      { id: 'phone', icon: '📱', label: 'Phone', text: 'Your phone holds messages, apps, and personal details.' },
-      { id: 'email', icon: '📧', label: 'Email', text: 'Email can be used to reset passwords and receive private messages.' },
-      { id: 'photos', icon: '📷', label: 'Photos', text: 'Photos and files can be personal and should stay private.' },
-      { id: 'passwords', icon: '🔑', label: 'Passwords', text: 'Passwords are keys that protect your accounts.' },
+      { id: 'phone', icon: '📱', label: 'Phone', text: 'Holds messages, apps, and personal details. Keep it locked.' },
+      { id: 'email', icon: '📧', label: 'Email', text: 'Can be used to reset passwords. Do not share it with strangers.' },
+      { id: 'photos', icon: '📷', label: 'Photos', text: 'Can show where you are or who you know. Share carefully.' },
+      { id: 'passwords', icon: '🔑', label: 'Passwords', text: 'Act like keys to your accounts. Keep them private.' },
     ],
     keyTakeaways: [
-      'Cybersecurity protects digital things and information.',
-      'It helps keep people safe online.',
-      'Phones, emails, photos, files, and passwords all need protection.',
+      'Cybersecurity protects accounts, devices, and information.',
+      'It helps keep your information private and your accounts safe.',
+      'Pausing before you share is a simple safety habit.',
     ],
   },
   {
@@ -38,8 +43,9 @@ export const lessons = [
     estimatedMinutes: 4,
     content: [
       'The internet is a huge network that connects computers, phones, and other devices around the world.',
-      'When you open a website, your device sends a request through the internet. A website is a collection of pages you can visit online, and a browser (like Chrome or Edge) is the app you use to open those pages.',
-      'The information usually comes from a server, which is another computer that stores websites or data and sends it when asked. This happens quickly, but it still means your information is traveling between devices.',
+      'When you open a website, your browser sends a request. A server sends the page back, and the browser shows it on your screen.',
+      'Real-world example: Watching a video means your device asks a server for the video, and the video travels back to your screen.',
+      'Remember this: Browser asks, server answers, and the internet carries the information between them.',
     ],
     cardsTitle: 'How it works',
     cards: [
@@ -62,27 +68,28 @@ export const lessons = [
     objective: 'Learn what personal information is and how to keep it safe online.',
     estimatedMinutes: 4,
     content: [
-      'Personal information is anything that tells others who you are or how to reach you. Some information should be kept private, especially from strangers online.',
-      'Examples include your full name, home address, phone number, school, passwords, and private photos. Sharing these in the wrong place can be risky.',
-      'Safe online behavior means thinking before you share. If a message or website asks for personal details and feels strange, stop and check with a trusted adult or trusted person.',
+      'Personal information is anything that helps others know who you are or how to reach you.',
+      'Private details include your full name, home address, phone number, school, passwords, and private photos.',
+      'Real-world example: If a game chat asks for your address, that is not needed to play. You can say no.',
+      'Why it matters: Sharing too much can help someone pretend to be you or find you. If a request feels strange, stop and ask a trusted person.',
     ],
     cardsTitle: 'Should you share this?',
     cards: [
-      { id: 'address', icon: '🏠', label: 'Home address', text: 'Private. Do not share with strangers online.' },
-      { id: 'password', icon: '🔒', label: 'Password', text: 'Private. Never share your password.' },
-      { id: 'hobby', icon: '⚽', label: 'A hobby', text: 'Usually okay to share in safe spaces, but be careful.' },
+      { id: 'address', icon: '🏠', label: 'Home address', text: 'Private. Do not share it with strangers online.' },
+      { id: 'password', icon: '🔒', label: 'Password', text: 'Private. Never share it, even with a friend.' },
+      { id: 'hobby', icon: '⚽', label: 'A hobby', text: 'Usually okay in safe spaces, but think before you share.' },
       { id: 'school', icon: '🏫', label: 'School name', text: 'Personal information. Share only when needed and safe.' },
     ],
     checkpoint: {
-      prompt: 'Which one is personal information that should be kept private?',
+      prompt: 'A new online group asks for one detail to "verify" you. Which one should stay private?',
       options: [
         { id: 'a', text: 'A favorite color' },
         { id: 'b', text: 'Your password' },
-        { id: 'c', text: 'A random emoji' },
+        { id: 'c', text: 'A favorite game' },
       ],
       correctOptionId: 'b',
-      explanation: 'A password is private personal information. It protects your account and should never be shared.',
-      hint: 'Think about which one could let someone into your account.',
+      explanation: 'A password is a private account key. A group does not need it to verify you, so you should not share it.',
+      hint: 'Ask which detail could let someone sign in as you. A password does exactly that.',
     },
     keyTakeaways: [
       'Personal information can identify you or give access to your accounts.',
@@ -96,11 +103,13 @@ export const lessons = [
     order: 4,
     title: 'Passwords & Account Safety',
     objective: 'Learn simple habits that make accounts harder to break into.',
-    estimatedMinutes: 5,
+    estimatedMinutes: 4,
     content: [
-      'A password is like a key for your account. If someone gets your password, they may be able to pretend to be you.',
-      'A strong password is long and hard to guess. It should not be your name, birthday, or "123456". Using the same password everywhere is risky because if one account is stolen, others can be in danger too.',
-      'Multi-factor authentication (MFA) adds another check, like a code sent to your device. It gives extra protection. If a login or message seems suspicious, do not click quickly. Check the source and ask for help from a trusted person.',
+      'A password is like a key for your account. If someone gets it, they may be able to pretend to be you.',
+      'A strong password is long, unique, and private. Avoid names, birthdays, and simple patterns like 123456.',
+      'Real-world example: If two accounts use the same password, losing one password can put both accounts at risk.',
+      'Why it matters: Multi-factor authentication (MFA) adds another check, like a code sent to your device, so a stolen password is not enough.',
+      'Remember this: Different accounts need different passwords, and you should never share them.',
     ],
     cardsTitle: 'Strong password habits',
     cards: [
@@ -110,15 +119,15 @@ export const lessons = [
       { id: 'mfa', icon: '✅', label: 'Use extra checks', text: 'MFA adds another step to protect your account.' },
     ],
     checkpoint: {
-      prompt: 'What is the safest password habit?',
+      prompt: 'You are setting up a new account. Which password habit is safest?',
       options: [
-        { id: 'a', text: 'Use the same password for every account' },
-        { id: 'b', text: 'Share your password with a friend' },
+        { id: 'a', text: 'Use the same strong password for every account' },
+        { id: 'b', text: 'Write it on a note attached to your device' },
         { id: 'c', text: 'Use a long, unique password and keep it private' },
       ],
       correctOptionId: 'c',
-      explanation: 'A long, unique, private password helps protect your account. Extra checks like MFA make it even safer.',
-      hint: 'The safest choice keeps your account hard to guess and private.',
+      explanation: 'A long, unique, private password protects this account without putting others at risk. MFA can add even more protection.',
+      hint: 'Reusing or exposing a password gives away the key, even if the password itself is strong.',
     },
     keyTakeaways: [
       'Strong passwords protect accounts.',
@@ -135,9 +144,11 @@ export const lessons = [
     objective: 'Learn what happens behind the scenes when you open a website.',
     estimatedMinutes: 4,
     content: [
-      'When you want to visit a website, you use a browser (like Chrome, Edge, or Firefox). A browser is the app that helps you open websites.',
-      'You type a URL (the website address) into the browser. The domain name is the main name in that address, like example.com. It helps people find the right website.',
-      'Your browser sends a request to a server. A server is a computer that stores the website and sends information back. The server sends a response, and your browser shows the webpage on your screen.',
+      'When you want to visit a website, you use a browser such as Chrome, Edge, or Firefox.',
+      'You type a URL (the website address). The domain name is the main name in that address, like example.com.',
+      'Your browser sends a request to a server. The server stores the website and sends a response. Your browser then shows the webpage.',
+      'Real-world example: Opening a school page is like asking for a book; the server finds it and sends it to your screen.',
+      'Remember this: Browser asks, server answers, webpage appears.',
     ],
     cardsTitle: 'Simple website flow',
     cards: [
@@ -160,16 +171,18 @@ export const lessons = [
     objective: 'Understand the difference between HTTP and HTTPS and why the lock matters.',
     estimatedMinutes: 4,
     content: [
-      'HTTP and HTTPS are ways your browser and a website communicate. HTTP is basic web communication. HTTPS is safer because it uses encryption, which means the information is scrambled while it travels.',
-      'When you see HTTPS and a lock symbol in the browser, it means the connection is protected. This helps protect things like passwords or messages from being easily read by others on the way.',
-      'But HTTPS does not automatically mean a website is trustworthy. A fake website can also use HTTPS. Always check the website name and be careful before entering personal information.',
+      'HTTP and HTTPS are ways your browser and a website talk to each other.',
+      'HTTPS uses encryption. That means information is scrambled while it travels, so others cannot easily read it.',
+      'Real-world example: When you enter a password on a login page, HTTPS helps protect it on the way to the site.',
+      'Why it matters: The lock icon shows a protected connection, but it does not prove the site is honest. Check the domain name too.',
+      'Quick tip: Look for HTTPS and the correct site name before entering private information.',
     ],
     cardsTitle: 'HTTP vs HTTPS',
     cards: [
-      { id: 'http', icon: '📨', label: 'HTTP', text: 'Basic web communication. Information is not protected the same way.' },
-      { id: 'https', icon: '🔒', label: 'HTTPS', text: 'Encrypted connection. Information is scrambled while traveling.' },
+      { id: 'http', icon: '📨', label: 'HTTP', text: 'Basic web communication without the same protection while traveling.' },
+      { id: 'https', icon: '🔒', label: 'HTTPS', text: 'Encrypted connection. Information is scrambled on the way.' },
       { id: 'lock', icon: '✅', label: 'Lock icon', text: 'A lock means the connection is protected, not that the site is always safe.' },
-      { id: 'careful', icon: '👀', label: 'Still be careful', text: 'Check the domain name and do not trust a site just because it has a lock.' },
+      { id: 'careful', icon: '👀', label: 'Still be careful', text: 'Check the domain name before you trust a site or sign in.' },
     ],
     keyTakeaways: [
       'HTTPS protects the connection with encryption.',
@@ -183,11 +196,13 @@ export const lessons = [
     order: 3,
     title: 'Spot Suspicious Links',
     objective: 'Learn simple clues that can help you recognize unsafe or fake links.',
-    estimatedMinutes: 5,
+    estimatedMinutes: 4,
     content: [
-      'A suspicious link is a link that may lead to a fake or unsafe page. Some links try to trick people into clicking quickly or entering personal information.',
-      'Check the domain name carefully. A fake site may use a misspelled name, extra words, or strange characters. Messages that feel urgent, unexpected, or too scary can also be a warning sign.',
-      'If a page asks you to log in or share private details and something feels wrong, stop. Do not click unknown links. Check the address and use a trusted way to visit the site.',
+      'A suspicious link may lead to a fake page made to trick you into clicking or sharing information.',
+      'Check the domain name. Fake pages often use misspellings, extra words, or addresses that look almost right.',
+      'Real-world example: A message says your account is in danger and gives a link. The hurry is a clue to slow down.',
+      'Why it matters: Unexpected urgency can pressure people into mistakes before they check the address.',
+      'Remember this: Stop, check the address, and use a trusted way to visit the site.',
     ],
     cardsTitle: 'Warning signs',
     cards: [
@@ -210,9 +225,11 @@ export const lessons = [
     objective: 'Practice simple habits that make everyday browsing safer.',
     estimatedMinutes: 4,
     content: [
-      'Safe browsing means making small smart choices. Keep your browser and device updated so known problems can be fixed.',
-      'Avoid unknown downloads and be careful with pop-ups. Before entering sensitive information, check the website address and make sure it is the real site you trust.',
-      'On shared devices, log out when you are done. Using trusted sources and taking a moment to think can prevent many online problems.',
+      'Safe browsing is made of small habits. Keep your browser and device updated so known problems can be fixed.',
+      'Avoid unknown downloads and be careful with pop-ups that ask you to install something.',
+      'Real-world example: On a shared library computer, logging out helps the next person avoid your account.',
+      'Why it matters: Trusted sources and a quick address check prevent many common online problems.',
+      'Quick tip: If a download or page feels unexpected, close it and ask before continuing.',
     ],
     cardsTitle: 'Safe habits',
     cards: [
@@ -236,8 +253,9 @@ export const lessons = [
     objective: 'Practice checking a website address before you trust it.',
     estimatedMinutes: 2,
     content: [
-      'Look at the two example web addresses below. Both use HTTPS, but one has a clearer, more trustworthy-looking domain name.',
-      'A safe habit is to check the main domain name carefully before clicking or signing in.',
+      'Both example addresses use HTTPS, so the lock alone cannot decide which is safer.',
+      'Look at the main domain name. Shorter, clearer names are usually easier to recognize.',
+      'Quick tip: Extra words like "security-login" can be used to make a link look official.',
     ],
     activity: {
       id: 'activity-2-1',
@@ -250,8 +268,8 @@ export const lessons = [
         { id: 'b', text: 'https://example-security-login.example', note: 'Long name with extra words.' },
       ],
       correctOptionId: 'a',
-      explanation: 'https://example.com looks clearer and simpler. Long addresses with extra words like "security-login" can be confusing. Even with HTTPS, always check the real domain name.',
-      wrongExplanation: 'Not quite. The second address has extra words that can be confusing. A clearer domain name is usually easier to trust, but you should still check carefully.',
+      explanation: 'https://example.com looks clearer and simpler. Long addresses with extra words can be confusing, even when they use HTTPS.',
+      wrongExplanation: 'Not quite. The second address has extra words that can make it look official. A clearer domain name is easier to check, but you should still look carefully.',
     },
     keyTakeaways: [
       'Check the main domain name, not just the lock.',
@@ -267,7 +285,8 @@ export const lessons = [
     objective: 'Practice spotting common warning signs in online situations.',
     estimatedMinutes: 3,
     content: [
-      'Read each short scenario and decide if it feels safe or suspicious. There is no punishment for wrong answers — the goal is to learn.',
+      'Read each short scenario and decide if it feels safe or suspicious. Wrong choices are part of learning.',
+      'Remember this: Unexpected urgency and unknown downloads are warning signs.',
     ],
     activity: {
       id: 'activity-2-2',
@@ -285,7 +304,7 @@ export const lessons = [
           ],
           correctOptionId: 'suspicious',
           explanation: 'Suspicious. Unexpected urgent messages are a common warning sign. Do not click right away.',
-          wrongExplanation: 'This is suspicious. Urgent unexpected messages can pressure you into clicking before you think.',
+          wrongExplanation: 'This is suspicious. Urgent messages can pressure you into clicking before you check the source.',
         },
         {
           id: 's2',
@@ -295,8 +314,8 @@ export const lessons = [
             { id: 'suspicious', label: 'Suspicious' },
           ],
           correctOptionId: 'safe',
-          explanation: 'Safer. Typing the address yourself and checking HTTPS/the correct name is a good habit. Still stay alert.',
-          wrongExplanation: 'This is generally safer. Typing the address yourself and checking the correct name are good habits.',
+          explanation: 'Safer. Typing the address yourself and checking HTTPS and the correct name is a good habit. Still stay alert.',
+          wrongExplanation: 'This is generally safer. Typing the address yourself helps you avoid a link that was meant to mislead you.',
         },
         {
           id: 's3',
@@ -316,17 +335,20 @@ export const lessons = [
       'Typing a trusted address yourself is a safer habit.',
     ],
   },
+
   {
     id: 'lesson-3-1',
     levelId: 'level-3',
     order: 1,
     title: 'How Devices Communicate',
     objective: 'Learn how devices connect and send information across networks.',
-    estimatedMinutes: 5,
+    estimatedMinutes: 4,
     content: [
-      'A network is a group of connected devices that can share information. Devices connect to networks so they can send messages, load websites, and use online services.',
-      'In many connections, your device is the client (the one asking for something) and a server is the computer that provides the answer or service.',
-      'A local network is the network in one place, like your home or school. A router connects your local devices to the wider internet. Devices also use IP addresses, which are like network addresses that help identify where information should go.',
+      'A network is a group of connected devices that can share information.',
+      'In many connections, your device is the client (it asks for something) and a server is the computer that answers.',
+      'A local network is one place, like your home or school. A router connects it to the wider internet.',
+      'Real-world example: Your phone asks for a webpage, the router sends the request onward, and a server replies.',
+      'Remember this: Client asks, server answers, router connects the path.',
     ],
     cardsTitle: 'Network path',
     cards: [
@@ -349,9 +371,11 @@ export const lessons = [
     objective: 'Understand what an IP address is and why devices need one.',
     estimatedMinutes: 4,
     content: [
-      'An IP address is a number used to identify a device or network connection on a network. It helps information find the right place.',
-      'You can think of an IP address like an address on a street. Without an address, it would be hard to deliver the right message to the right device.',
-      'IPv4 is a common type of IP address. A private/local IP address is used inside a local network. A safe example looks like 192.168.1.10 (this is just an example).',
+      'An IP address is a number that identifies a device or connection on a network. It helps data reach the right place.',
+      'Think of it like a street address for a device. Without an address, messages would not know where to go.',
+      'Real-world example: A local address like 192.168.1.10 is used inside a home or school network.',
+      'Why it matters: Knowing that devices need addresses helps you understand how networks organize traffic.',
+      'Quick tip: A private/local IP stays inside a local network; it is not the same as a public website address.',
     ],
     cardsTitle: 'IP address basics',
     cards: [
@@ -374,9 +398,11 @@ export const lessons = [
     objective: 'Learn what ports are and how they help network services work.',
     estimatedMinutes: 4,
     content: [
-      'A network port is a numbered "door" used by a service on a device. Ports help a device know which service should receive the network traffic.',
-      'A simple analogy: an IP address is like a building address, and a port is like a specific door in that building.',
-      'Some common examples are HTTP on port 80 and HTTPS on port 443. These are normal examples that help websites work. Knowing about ports helps you understand how services are organized, not how to break into them.',
+      'A network port is a numbered "door" used by a service on a device.',
+      'The IP address finds the device; the port helps find the right service on that device.',
+      'Real-world example: HTTPS web traffic commonly uses port 443, like a main door for secure websites.',
+      'Why it matters: Ports organize traffic so different services can share one device without mixing messages.',
+      'Remember this: IP = which device, port = which service. We study this to understand normal network organization.',
     ],
     cardsTitle: 'Port analogy',
     cards: [
@@ -399,9 +425,11 @@ export const lessons = [
     objective: 'Understand how firewalls help protect networks.',
     estimatedMinutes: 4,
     content: [
-      'A firewall is a security tool that checks network traffic. It can allow safe traffic and block unwanted traffic based on rules.',
-      'Firewalls can watch incoming traffic (coming into your network) and outgoing traffic (going out from your network). This helps reduce unwanted network access.',
-      'A firewall is like a guard at a gate. It does not solve every problem, but it is an important defensive layer for protecting devices and networks.',
+      'A firewall is a security tool that checks network traffic against rules.',
+      'It can allow traffic you need and block traffic that looks unwanted.',
+      'Real-world example: A firewall can block an unknown incoming connection while still allowing the website you asked to open.',
+      'Why it matters: Firewalls reduce unwanted access, but they are one defensive layer, not a complete solution.',
+      'Quick tip: Expected and trusted traffic is usually allowed; unknown or strange traffic is checked or blocked.',
     ],
     cardsTitle: 'Firewall basics',
     cards: [
@@ -425,8 +453,9 @@ export const lessons = [
     objective: 'Put the network parts in the right order.',
     estimatedMinutes: 2,
     content: [
-      'A simple network path can go from your device to a router, then to the internet, and finally to a server.',
-      'Tap the parts in the correct order to build the path.',
+      'A simple network path goes from your device, through a router, across the internet, to a server.',
+      'Real-world example: Loading a webpage follows this same path. Tap the parts in order to build it.',
+      'Remember this: Device → Router → Internet → Server.',
     ],
     activity: {
       id: 'activity-3-1',
@@ -456,9 +485,10 @@ export const lessons = [
     type: 'activity',
     title: 'Allow or Block?',
     objective: 'Practice a basic defensive firewall decision.',
-    estimatedMinutes: 2,
+    estimatedMinutes: 3,
     content: [
       'Firewalls use rules to allow or block traffic. Read each fictional example and choose the safer defensive action.',
+      'Quick tip: Expected traffic you asked for is usually allowed; unknown or unexplained traffic is usually blocked or checked.',
     ],
     activity: {
       id: 'activity-3-2',
@@ -514,9 +544,10 @@ export const lessons = [
     type: 'activity',
     title: 'Identify the Network Part',
     objective: 'Identify which device connects local devices to the wider internet.',
-    estimatedMinutes: 1,
+    estimatedMinutes: 2,
     content: [
       'Think about the network parts you learned. Which one connects your local devices to the wider internet?',
+      'Remember this: The router is the bridge between a local network and other networks.',
     ],
     activity: {
       id: 'activity-3-3',
@@ -538,24 +569,27 @@ export const lessons = [
       'A router connects local devices to the wider internet.',
     ],
   },
+
   {
     id: 'lesson-4-1',
     levelId: 'level-4',
     order: 1,
     title: 'Common Cyber Threats',
     objective: 'Learn to recognize common online threats and safe ways to respond.',
-    estimatedMinutes: 5,
+    estimatedMinutes: 4,
     content: [
-      'Cyber threats are tricks or harmful actions that can cause problems for people, accounts, or devices. Learning to recognize them helps you stay safer.',
-      'Phishing is when someone sends a fake message or makes a fake page to trick you into sharing information. Malware is harmful software that can damage a device or steal information. Social engineering is when someone tries to trick a person into trusting them or giving access.',
-      'Suspicious downloads and fake login pages are also common dangers. If something feels strange, do not click, download, or enter information. Stop and ask a trusted adult, teacher, or responsible person for help.',
+      'Cyber threats are tricks or harmful actions that can affect people, accounts, or devices.',
+      'Phishing uses fake messages or pages to trick people into sharing information. Malware is harmful software. Social engineering pressures a person into trusting a fake request.',
+      'Real-world example: A message says your account will close unless you log in through a link. That urgency is a phishing clue.',
+      'Why it matters: Threats often rely on human reactions, not just computers. Slowing down helps you spot them.',
+      'Quick tip: Do not click, download, or enter information when something feels strange. Ask for help.',
     ],
     cardsTitle: 'Common threats',
     cards: [
-      { id: 'phishing', icon: '🎣', label: 'Phishing', text: 'Fake messages or pages that try to steal information. Be careful with unexpected links.' },
-      { id: 'malware', icon: '🦠', label: 'Malware', text: 'Harmful software that can cause damage. Avoid unknown downloads.' },
-      { id: 'social', icon: '🎭', label: 'Social engineering', text: 'Tricks that pressure people into sharing access or information.' },
-      { id: 'fake-login', icon: '🪪', label: 'Fake login page', text: 'A page that looks real but is meant to steal login details. Check the address carefully.' },
+      { id: 'phishing', icon: '🎣', label: 'Phishing', text: 'Fake messages or pages that try to trick you into sharing information.' },
+      { id: 'malware', icon: '🦠', label: 'Malware', text: 'Harmful software that can damage a device. Avoid unknown downloads.' },
+      { id: 'social', icon: '🎭', label: 'Social engineering', text: 'Pressure or tricks that ask you to trust a fake request.' },
+      { id: 'fake-login', icon: '🪪', label: 'Fake login page', text: 'A page that looks real but is meant to steal login details. Check the address.' },
     ],
     keyTakeaways: [
       'Common threats often rely on tricks and urgency.',
@@ -569,11 +603,13 @@ export const lessons = [
     order: 2,
     title: 'Think Like a Defender',
     objective: 'Use a simple defensive thinking process when something looks suspicious.',
-    estimatedMinutes: 5,
+    estimatedMinutes: 4,
     content: [
-      'A defender does not panic. They look at the situation and make a safe choice. A simple process is: What happened? What looks suspicious? What could be affected? What should I do safely? Who should I report it to?',
-      'It also helps to understand four ideas: a threat is something that could cause harm, a vulnerability is a weakness, impact is the harm that could happen, and defense is the action that reduces the risk.',
-      'Thinking this way helps you respond calmly and protect yourself and others.',
+      'A defender stays calm and looks at the situation before acting.',
+      'Ask: What happened? What looks suspicious? What could be affected? What is the safest next step? Who should I tell?',
+      'Four helpful ideas: a threat can cause harm, a vulnerability is a weakness, impact is the harm that could happen, and defense is the action that reduces risk.',
+      'Real-world example: A strange link in a message is a threat; clicking it could have impact; not clicking and checking the source is a defense.',
+      'Remember this: Pause, check, decide, report.',
     ],
     cardsTitle: 'Defender thinking',
     cards: [
@@ -596,9 +632,11 @@ export const lessons = [
     objective: 'Learn safe basic steps to take after a suspicious online situation.',
     estimatedMinutes: 4,
     content: [
-      'Sometimes people make mistakes, like clicking a suspicious link or downloading the wrong file. The important thing is to respond safely and quickly.',
-      'A simple response is: stop, do not panic, and stop the suspicious action if appropriate. Then tell a trusted adult, teacher, or responsible authority. If an account may be affected, secure it with help when appropriate and report what happened.',
-      'Hiding the problem can make it worse. Asking for help is a smart and responsible choice.',
+      'People sometimes click the wrong link or download the wrong file. The important part is how they respond.',
+      'First, stop and do not keep clicking. If an account may be affected, secure it with help when appropriate.',
+      'Then tell a trusted adult, teacher, or responsible authority and report what happened.',
+      'Why it matters: Hiding a mistake can let a small problem grow. Asking for help is a smart defensive choice.',
+      'Quick tip: Stop → get help → secure accounts → report.',
     ],
     cardsTitle: 'Safe response steps',
     cards: [
@@ -621,10 +659,11 @@ export const lessons = [
     objective: 'Build everyday habits that help you stay safer online.',
     estimatedMinutes: 4,
     content: [
-      'Good cybersecurity is not about knowing everything. It is about making smart choices every day.',
-      'Think before clicking, verify unexpected requests, protect personal information, use strong unique passwords, keep software updated, and use multi-factor authentication where available.',
-      'If something feels suspicious, ask for help and report it. Small safe decisions can prevent big problems.',
-      'You do not need to know everything to stay safer online. Good cybersecurity starts with good decisions.',
+      'Good cybersecurity is not about knowing everything. It is about making careful choices every day.',
+      'Think before clicking, verify unexpected requests, protect personal information, and use strong unique passwords with MFA when available.',
+      'Keep software updated so known problems are fixed, and report anything that feels suspicious.',
+      'Real-world example: Checking the sender of an unexpected message can stop a phishing attempt before it starts.',
+      'Remember this: Small careful habits prevent many big problems.',
     ],
     cardsTitle: 'Strong habits',
     cards: [
@@ -649,6 +688,7 @@ export const lessons = [
     estimatedMinutes: 2,
     content: [
       'Read each fictional scenario and decide if it is safe or suspicious.',
+      'Remember this: Unexpected urgency, strange links, and unknown downloads are common warning signs.',
     ],
     activity: {
       id: 'activity-4-1',
@@ -707,6 +747,7 @@ export const lessons = [
     estimatedMinutes: 2,
     content: [
       'When something goes wrong, the safest response matters. Choose the best action in each scenario.',
+      'Quick tip: Stop first, then get help and report what happened.',
     ],
     activity: {
       id: 'activity-4-2',
@@ -756,6 +797,7 @@ export const lessons = [
     estimatedMinutes: 3,
     content: [
       'Match each threat or problem with a good defensive response.',
+      'Remember this: Every threat has a safer action that can reduce risk.',
     ],
     activity: {
       id: 'activity-4-3',
